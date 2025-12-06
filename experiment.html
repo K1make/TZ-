@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FDA AI Devices</title>
+<style>
+  body{
+    margin:0;
+    font-family:system-ui,Arial,sans-serif;
+    line-height:1.6;
+    color:#222;
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+  }
+
+  /* Верхняя панель */
+  .header{
+    background:#232e67;
+    color:#fff;
+    height:60px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 12px;
+    position:sticky;
+    top:0;
+    z-index:100;
+    transition:box-shadow .3s, backgroud .3s;
+  }
+  .header.scrolled{
+    box-shadow:0 2px 10px rgba(0,0,0,0.15);
+    background:#232e67ee;
+    backdrop-filter:blur(4px);
+  }
+
+  .brand{display:flex;align-items:center;gap:10px;}
+  .logo{
+    width:34px;height:34px;background:#fff;color:#1f6fbe;
+    display:grid;place-items:center;font-weight:800;border-radius:3px;
+  }
+  .title{font-weight:800;letter-spacing:.05em;}
+  .subtitle{font-size:10px;opacity:.8;letter-spacing:.15em;margin-top:2px;}
+  .right{display:flex;gap:8px;align-items:center;}
+  .btn{
+    border:2px solid #e0b84c;
+    border-radius:6px;
+    background:transparent;
+    color:#fff;
+    padding:6px 10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+  }
+  .btn:hover{
+    background:#e0b84c;
+    color:#232e67;
+  }
+  #searchInput{
+    background:#ffffff1a;
+    border-color:#ffffff66;
+    color:#fff;
+    width:180px;
+  }
+
+  /* Контент */
+  .content{max-width:1000px;margin:40px auto;padding:0 16px;}
+  h1{font-size:26px;text-align:center;}
+  h2{margin-top:30px;}
+  ul, ol{margin-top:10px;}
+  #resultCount{
+    font-size:14px;
+    color:#555;
+    text-align:right;
+    margin-top:-24px;
+    margin-bottom:10px;
+  }
+
+  /* Боковое меню */
+  .sidebar{
+    position:fixed;
+    top:0;
+    left:-250px;
+    width:250px;
+    height:100%;
+    background:#2f3b87;
+    color:#fff;
+    padding-top:60px;
+    transition:left 0.4s ease;
+    box-shadow:3px 0 10px rgba(0,0,0,0.3);
+    z-index:10;
+  }
+  .sidebar.active{left:0;}
+  .sidebar ul{list-style:none;padding:0;}
+  .sidebar ul li{
+    padding:15px 20px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    cursor:pointer;
+    transition: 0.2s;
+  }
+  .sidebar ul li:hover{background:rgba(255,255,255,0.1);}
+
+  /* Затемнение */
+  .overlay{
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:rgba(0,0,0,0.4);
+    opacity:0;
+    visibility:hidden;
+    transition:0.3s;
+    z-index:5;
+  }
+  .overlay.active{opacity:1;visibility:visible;}
+
+  /* Карточки */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:14px}
+  .card{
+    border:1px solid #e8e8ef;
+    border-radius:12px;
+    padding:14px;
+    background:#fff;
+    box-shadow:0 2px 10px rgba(0,0,0,0.04);
+    cursor:pointer;
+    transition:transform .2s,box-shadow .2s;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 4px 16px rgba(0,0,0,0.1);}
+  .card h4{margin:0 0 6px 0;font-size:16px;color:#232e67;}
+  .meta{font-size:12px;opacity:.75;margin:6px 0}
+  .card a{font-size:12px;text-decoration:none;border-bottom:1px dashed #2f3b87}
+  .hidden{display:none!important;}
+  .highlight{outline:2px dashed #e0b84c;outline-offset:2px;}
+
+  /* Floating Menu & Buttons on small screens */
+  @media(max-width:768px){
+    #menuBtn{
+      position:fixed;
+      bottom:20px;
+      right:20px;
+      z-index:150;
+      background:#e0b84c;
+      color:#232e67;
+      border:none;
+      border-radius:50%;
+      width:60px;
+      height:60px;
+      font-size:26px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.3);
+      transition:transform .3s ease;
+    }
+    #menuBtn:hover{transform:translateY(-3px);}
+  }
+
+  /* Наверх */
+  #toTop{
+    position:fixed;
+    bottom:90px;
+    right:25px;
+    background:#232e67;
+    color:#fff;
+    border:none;
+    border-radius:50%;
+    width:50px;
+    height:50px;
+    font-size:20px;
+    cursor:pointer;
+    display:none;
+    z-index:150;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+  }
+  #toTop.show{display:block;}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="brand">
+    <div class="logo">FDA</div>
+    <div>
+      <div class="title">U.S. FOOD &amp; DRUG</div>
+      <div class="subtitle">ADMINISTRATION</div>
+    </div>
+  </div>
+  <div class="right">
+    <input id="searchInput" class="btn" type="search" placeholder="🔍 Поиск устройств..." aria-label="Поиск">
+    <button class="btn" id="clearBtn">✖ Очистить</button>
+    <button class="btn" id="menuBtn">≡</button>
+  </div>
+</header>
+
+<nav class="sidebar" id="sidebar">
+  <ul>
+    <li data-target="#ai-general">🏥 Медицинские ИИ</li>
+    <li data-target="#ai-cardio">❤️ Кардиология</li>
+    <li data-target="#ai-ophth">👁️ Офтальмология</li>
+    <li data-target="#ai-fitness">🏋️ Фитнес и спорт</li>
+    <li data-target="#ai-nutrition">🥗 Питание и здоровье</li>
+    <li data-target="#ai-mental">🧘 Ментальное здоровье</li>
+  </ul>
+</nav>
+<div class="overlay" id="overlay"></div>
+
+<main class="content">
+  <h1>Добро пожаловать на сайт HealthAi</h1>
+  <div id="resultCount"></div>
+
+  <!-- Пример одной категории -->
+  <section id="ai-general">
+    <h2>🏥 Медицинские ИИ</h2>
+    <div class="grid">
+      <div class="card" data-link="https://ada.com">
+        <h4>Ada Health</h4>
+        <p>Определяет болезни по симптомам</p>
+      </div>
+      <div class="card" data-link="https://buoyhealth.com">
+        <h4>Buoy Health</h4>
+        <p>Онлайн-оценка симптомов</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Остальные секции (с карточками) можно вставить аналогично -->
+</main>
+
+<button id="toTop" title="Наверх">⬆</button>
+
+<script>
+  const menuBtn=document.getElementById('menuBtn');
+  const sidebar=document.getElementById('sidebar');
+  const overlay=document.getElementById('overlay');
+  const searchInput=document.getElementById('searchInput');
+  const clearBtn=document.getElementById('clearBtn');
+  const toTop=document.getElementById('toTop');
+  const sections=[...document.querySelectorAll('main section')];
+  const cards=[...document.querySelectorAll('.card')];
+  const countEl=document.getElementById('resultCount');
+
+  /* Меню */
+  menuBtn.onclick=()=>{sidebar.classList.toggle('active');overlay.classList.toggle('active');}
+  overlay.onclick=()=>{sidebar.classList.remove('active');overlay.classList.remove('active');}
+
+  /* Скролл и кнопка Наверх */
+  window.addEventListener('scroll',()=>{
+    const header=document.querySelector('.header');
+    header.classList.toggle('scrolled',window.scrollY>10);
+    toTop.classList.toggle('show',window.scrollY>300);
+  });
+  toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+  /* Поиск */
+  function normalize(s){return (s||'').toLowerCase();}
+  function filterCards(q){
+    q=normalize(q);
+    cards.forEach(c=>{
+      const text=normalize(c.innerText);
+      c.classList.toggle('hidden',q && !text.includes(q));
+    });
+    sections.forEach(sec=>{
+      const visible=sec.querySelectorAll('.card:not(.hidden)').length>0;
+      sec.classList.toggle('hidden',!visible);
+    });
+    updateCount();
+  }
+  function updateCount(){
+    const visible=document.querySelectorAll('.card:not(.hidden)').length;
+    const total=cards.length;
+    countEl.textContent=`Показано устройств: ${visible} из ${total}`;
+  }
+  searchInput.oninput=e=>{
+    filterCards(e.target.value);
+    const url=new URL(window.location);
+    if(e.target.value) url.searchParams.set('q',e.target.value);
+    else url.searchParams.delete('q');
+    history.replaceState(null,'',url);
+  };
+  clearBtn.onclick=()=>{
+    searchInput.value="";
+    filterCards("");
+  };
+  /* Применить q из URL */
+  window.addEventListener('DOMContentLoaded',()=>{
+    const q=new URL(window.location).searchParams.get('q');
+    if(q){searchInput.value=q;filterCards(q);}
+    updateCount();
+  });
+
+  /* Ссылки меню */
+  document.querySelectorAll('#sidebar li[data-target]').forEach(li=>{
+    li.onclick=()=>{
+      document.querySelector(li.dataset.target)?.scrollIntoView({behavior:'smooth'});
+      sidebar.classList.remove('active');overlay.classList.remove('active');
+    };
+  });
+
+  /* Кликабельные карточки */
+  cards.forEach(c=>{
+    const link=c.dataset.link;
+    if(link){
+      c.addEventListener('click',()=>window.open(link,'_blank'));
+    }
+  });
+</script>
+</body>
+</html>

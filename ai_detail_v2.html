@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Описание устройства ИИ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f9fc;--panel:#fff;--text:#1b1e28;--muted:#6b7280;--primary:#2e3a8c;--accent:#e5b94f;--border:#e8e8ef;--shadow:0 14px 40px rgba(12,18,38,.10)}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.75}
+  .wrap{max-width:980px;margin:44px auto;padding:0 16px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:24px}
+  .hero{height:180px;border-radius:14px;margin-bottom:16px;background:linear-gradient(100deg,#2e3a8c,#5f6bd6);box-shadow:var(--shadow)}
+  h1{margin:0 0 6px 0;font-size:32px;font-family:'Poppins',sans-serif;color:var(--primary)}
+  .sub{color:var(--muted);margin:0 0 16px 0}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px 0;color:var(--muted);font-size:14px}
+  .meta span{background:#f2f4fa;border:1px solid #e7eaf4;padding:6px 10px;border-radius:999px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .btn{background:var(--primary);color:#fff;border:none;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:700;text-decoration:none;display:inline-block}
+  .btn.alt{background:var(--accent);color:#1e2450}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero"></div>
+  <div class="card">
+    <h1 id="name">Название устройства</h1>
+    <p id="desc" class="sub">Краткое описание ИИ.</p>
+    <div class="meta">
+      <span id="manu">Производитель: —</span>
+      <span id="status">Статус/FDA: —</span>
+      <span id="year">Год: —</span>
+    </div>
+    <div class="actions">
+      <a id="ext" class="btn" href="#" target="_blank" rel="noopener">Открыть официальный сайт</a>
+      <a class="btn alt" href="index_v2_dynamic.html">На главную</a>
+    </div>
+  </div>
+</div>
+<script>
+  const p = new URLSearchParams(window.location.search);
+  const name = p.get('name') || 'Название устройства';
+  const desc = p.get('desc') || 'Описание отсутствует.';
+  const manu = p.get('manu') || '';
+  const status = p.get('status') || '';
+  const year = p.get('year') || '';
+  const link = p.get('link') || '#';
+  document.getElementById('name').textContent = name;
+  document.getElementById('desc').textContent = desc;
+  if(manu)  document.getElementById('manu').textContent   = 'Производитель: ' + manu;
+  if(status)document.getElementById('status').textContent = 'Статус/FDA: ' + status;
+  if(year)  document.getElementById('year').textContent   = 'Год: ' + year;
+  const ext = document.getElementById('ext'); ext.href = link || '#';
+  if(!link || link==='#'){ ext.textContent = 'Ссылка отсутствует'; ext.classList.add('alt'); }
+</script>
+</body>
+</html>

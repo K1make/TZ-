@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FDA AI Devices</title>
+<style>
+  body{margin:0;font-family:system-ui,Arial,sans-serif;line-height:1.6;color:#222;overflow-x:hidden;scroll-behavior:smooth;}
+  .header{background:#232e67;color:#fff;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;position:sticky;top:0;z-index:100;transition:box-shadow .3s, background .3s;}
+  .header.scrolled{box-shadow:0 2px 10px rgba(0,0,0,.15);background:#232e67ee;backdrop-filter:blur(4px);}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .logo{width:34px;height:34px;background:#fff;color:#1f6fbe;display:grid;place-items:center;font-weight:800;border-radius:3px;}
+  .title{font-weight:800;letter-spacing:.05em;}
+  .subtitle{font-size:10px;opacity:.8;letter-spacing:.15em;margin-top:2px;}
+  .right{display:flex;gap:8px;align-items:center;}
+  .btn{border:2px solid #e0b84c;border-radius:6px;background:transparent;color:#fff;padding:6px 10px;cursor:pointer;font-weight:600;transition:.3s;}
+  .btn:hover{background:#e0b84c;color:#232e67;}
+  #searchInput{background:#ffffff1a;border-color:#ffffff66;color:#fff;width:190px;}
+  .content{max-width:1100px;margin:40px auto;padding:0 16px;}
+  h1{font-size:26px;text-align:center;}
+  h2{margin-top:30px;}
+  #resultCount{font-size:14px;color:#555;text-align:right;margin-top:-24px;margin-bottom:10px;}
+  .sidebar{position:fixed;top:0;left:-250px;width:250px;height:100%;background:#2f3b87;color:#fff;padding-top:60px;transition:left .4s ease;box-shadow:3px 0 10px rgba(0,0,0,.3);z-index:10;}
+  .sidebar.active{left:0;}
+  .sidebar ul{list-style:none;padding:0;}
+  .sidebar ul li{padding:15px 20px;border-bottom:1px solid rgba(255,255,255,.1);cursor:pointer;transition:background .2s;}
+  .sidebar ul li:hover{background:rgba(255,255,255,.1);}
+  .overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.4);opacity:0;visibility:hidden;transition:.3s;z-index:5;}
+  .overlay.active{opacity:1;visibility:visible;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:14px}
+  .card{border:1px solid #e8e8ef;border-radius:12px;padding:14px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.04);cursor:pointer;transition:transform .2s,box-shadow .2s;}
+  .card:hover{transform:translateY(-3px);box-shadow:0 4px 16px rgba(0,0,0,.1);}
+  .card h4{margin:0 0 6px 0;font-size:16px;color:#232e67;}
+  .card h4 a{color:#232e67;text-decoration:none;border-bottom:1px dashed #2f3b87;}
+  .meta{font-size:12px;opacity:.75;margin:6px 0}
+  .hidden{display:none!important;}
+  .highlight{outline:2px dashed #e0b84c;outline-offset:2px;}
+  @media(max-width:768px){
+    #menuBtn{position:fixed;bottom:20px;right:20px;z-index:150;background:#e0b84c;color:#232e67;border:none;border-radius:50%;width:60px;height:60px;font-size:26px;box-shadow:0 4px 15px rgba(0,0,0,.3);transition:transform .3s ease;}
+    #menuBtn:hover{transform:translateY(-3px);}
+  }
+  #toTop{position:fixed;bottom:90px;right:25px;background:#232e67;color:#fff;border:none;border-radius:50%;width:50px;height:50px;font-size:20px;cursor:pointer;display:none;z-index:150;box-shadow:0 4px 10px rgba(0,0,0,.3);}
+  #toTop.show{display:block;}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="brand">
+    <div class="logo">FDA</div>
+    <div>
+      <div class="title">U.S. FOOD &amp; DRUG</div>
+      <div class="subtitle">ADMINISTRATION</div>
+    </div>
+  </div>
+  <div class="right">
+    <input id="searchInput" class="btn" type="search" placeholder="🔍 Поиск устройств..." aria-label="Поиск">
+    <button class="btn" id="clearBtn">✖ Очистить</button>
+    <button class="btn" id="menuBtn">≡</button>
+  </div>
+</header>
+
+<nav class="sidebar" id="sidebar">
+  <ul>
+    <li data-target="#ai-general"> Медицинские ИИ</li>
+    <li data-target="#ai-cardio">Кардиология</li>
+    <li data-target="#ai-ophth"> Офтальмология</li>
+    <li data-target="#ai-fitness"> Фитнес и спорт</li>
+    <li data-target="#ai-nutrition"> Питание и здоровье</li>
+    <li data-target="#ai-mental"> Ментальное здоровье</li>
+  </ul>
+</nav>
+<div class="overlay" id="overlay"></div>
+
+<main class="content">
+  <h1>Добро пожаловать на сайт HealthAi</h1>
+  <div id="resultCount"></div>
+
+  <section id="ai-general">
+  <h2> Медицинские ИИ</h2>
+  <div class="grid">
+    <div class="card" data-link="https://ada.com">
+      <h4>Ada Health</h4>
+      <p>ИИ помогает диагностировать болезни по симптомам.</p>
+    </div>
+
+    <div class="card" data-link="https://www.buoyhealth.com">
+      <h4>Buoy Health</h4>
+      
+      <p>Онлайн-оценка симптомов</p>
+    </div>
+    <div class="card" data-link="https://infermedica.com">
+      <h4>Infermedica</h4>
+      
+      <p>Помогает врачам диагностировать болезни</p>
+    </div>
+    <div class="card" data-link="https://anumana.ai">
+      <h4>Anumana</h4>
+      
+      <p>ИИ-анализ ЭКГ и сердечных заболеваний</p>
+    </div>
+    <div class="card" data-link="https://www.alivecor.com">
+      <h4>AliveCor / KardiaAI</h4>
+      
+      <p>Мобильный анализ ЭКГ</p>
+    </div>
+    <div class="card" data-link="https://www.viz.ai">
+      <h4>Viz.ai</h4>
+      
+      <p>Распознаёт инсульт по КТ</p>
+    </div>
+    <div class="card"  data-link="https://qure.ai">
+      <h4>Qure.ai</h4>
+      
+      <p>Распознаёт туберкулёз и COVID на снимках</p>
+    </div>
+    <div class="card"  data-link="https://www.pathai.com">
+      <h4>PathAI</h4>
+      
+      <p>Анализ изображений тканей (патология)</p>
+    </div>
+    <div class="card"  data-link="https://paige.ai">
+      <h4>Paige.AI</h4>
+      
+      <p>ИИ для диагностики рака</p>
+    </div>
+    <div class="card"  data-link="https://www.zebra-med.com">
+      <h4>Zebra Medical Vision</h4>
+      
+      <p>Анализ медицинских изображений</p>
+    </div>
+    <div class="card"  data-link="https://insight.lunit.io">
+      <h4>Lunit INSIGHT</h4>
+      
+      <p>ИИ для рентгенов и маммографий</p>
+    </div>
+    <div class="card"  data-link="https://www.aidoc.com">
+      <h4>Aidoc</h4>
+      
+      <p>Анализ снимков для врачей</p>
+    </div>
+    <div class="card"  data-link="https://www.biomind.ai">
+      <h4>BioMind</h4>
+      
+      <p>ИИ для анализа МРТ мозга</p>
+    </div>
+    <div class="card"  data-link="https://www.tempus.com">
+      <h4>Tempus</h4>
+      <p>Онко-ИИ и анализ генетики</p>
+    </div>
+    <div class="card"  data-link="https://www.freenome.com">
+      <h4>Freenome</h4>
+      
+      <p>Анализ крови на ранний рак</p>
+    </div>
+    <div class="card"  data-link="https://www.butterflynetwork.com">
+      <h4>Butterfly Network</h4>
+      
+      <p>Портативное УЗИ с ИИ</p>
+    </div>
+    <div class="card"  data-link="https://deepmind.google">
+      <h4>DeepMind Health</h4>
+      
+      <p>Проекты по офтальмологии и анализу данных</p>
+    </div>
+    <div class="card"  data-link="https://www.babylonhealth.com">
+      <h4>Babylon Health</h4>
+      
+      <p>Чат-бот для диагностики</p>
+    </div>
+    <div class="card"  data-link="https://www.deepgenomics.com">
+      <h4>Deep Genomics</h4>
+      
+      <p>ИИ для разработки лекарств</p>
+    </div>
+    <div class="card"  data-link="https://insilico.com">
+      <h4>Insilico Medicine</h4>
+      
+      <p>ИИ-поиск лекарств</p>
+    </div>
+    <div class="card"  data-link="https://www.benevolent.com">
+      <h4>BenevolentAI</h4>
+      
+      <p>Анализ данных для новых препаратов</p>
+    </div>
+    <div class="card"  data-link="https://www.atomwise.com">
+      <h4>Atomwise</h4>
+      
+      <p>ИИ-прогноз активности молекул</p>
+    </div>
+    <div class="card"  data-link="https://www.nuance.com">
+      <h4>Nuance Dragon Medical One</h4>
+      
+      <p>Автозапись речи врача</p>
+    </div>
+    <div class="card" data-link="https://www.abridge.com">
+      <h4>Abridge AI</h4>
+      
+      <p>Автоматическое создание заметок</p>
+    </div>
+    <div class="card" data-link="https://www.deepscribe.ai">
+      <h4>DeepScribe</h4>
+      
+      <p>ИИ-транскриптор для врачей</p>
+    </div>
+  </div>
+</section>
+
+  <section id="ai-cardio">
+  <h2> Кардиология</h2>
+  <div class="grid">
+    <div class="card"  data-link="https://www.ekohealth.com">
+      <h4>Eko Health</h4>
+      
+      <p>ИИ-стетоскоп для выявления шумов сердца</p>
+    </div>
+    <div class="card"  data-link="https://www.heartflow.com">
+      <h4>HeartFlow</h4>
+      
+      <p>Моделирует кровоток по КТ</p>
+    </div>
+    <div class="card"  data-link="https://www.cardiologs.com">
+      <h4>Cardiologs</h4>
+      
+      <p>Анализ ЭКГ для врачей</p>
+    </div>
+    <div class="card"  data-link="https://captionhealth.com">
+      <h4>Caption Health</h4>
+      
+      <p>ИИ для УЗИ сердца</p>
+    </div>
+  </div>
+</section>
+
+  <section id="ai-ophth">
+  <h2> Офтальмология</h2>
+  <div class="grid">
+    <div class="card"  data-link="https://eyenuk.com">
+      <h4>EyeArt (Eyenuk)</h4>
+      
+      <p>Диабетическая ретинопатия (FDA-одобрен)</p>
+    </div>
+    <div class="card"  data-link="https://retinai.com">
+      <h4>RetinAI</h4>
+      
+      <p>Анализ сетчатки и OCT</p>
+    </div>
+    <div class="card"  data-link="https://retinalyze.com">
+      <h4>RetinaLyze</h4>
+      
+      <p>Скрининг заболеваний глаз</p>
+    </div>
+    <div class="card"  data-link="https://altris.ai">
+      <h4>Altris AI</h4>
+      
+      <p>Анализ OCT (70+ патологий)</p>
+    </div>
+    <div class="card"  data-link="https://retinsight.com">
+      <h4>RetInSight</h4>
+      
+      <p>Мониторинг заболеваний глаз</p>
+    </div>
+    <div class="card"  data-link="https://optainhealth.com">
+      <h4>Eyetelligence Assure</h4>
+      
+      <p>Диагностика глаукомы и ретинопатии</p>
+    </div>
+    <div class="card"  data-link="https://www.orcam.com">
+      <h4>OrCam MyEye</h4>
+      
+      <p>Распознаёт текст и лица для слабовидящих</p>
+    </div>
+    <div class="card"  data-link="https://www.bemyeyes.com">
+      <h4>Be My Eyes / Be My AI</h4>
+      
+      <p>Помощник для слабовидящих</p>
+    </div>
+  </div>
+</section>
+
+  <section id="ai-fitness">
+  <h2> Фитнес и спорт</h2>
+  <div class="grid">
+    <div class="card"  data-link="https://www.fitnessai.com">
+      <h4>FitnessAI</h4>
+      
+      <p>ИИ-программа тренировок</p>
+    </div>
+    <div class="card"  data-link="https://fitbod.me">
+      <h4>Fitbod</h4>
+      
+      <p>Планировщик тренировок</p>
+    </div>
+    <div class="card"  data-link="https://www.freeletics.com">
+      <h4>Freeletics</h4>
+      
+      <p>Персональные HIIT-планы</p>
+    </div>
+    <div class="card"  data-link="https://madmuscles.com">
+      <h4>MadMuscles</h4>
+      
+      <p>Тренировки и питание</p>
+    </div>
+    <div class="card"  data-link="https://www.vi.ai">
+      <h4>Vi Trainer</h4>
+      
+      <p>Голосовой AI-тренер для бега</p>
+    </div>
+    <div class="card"  data-link="https://www.whoop.com">
+      <h4>Whoop Coach AI</h4>
+      
+      <p>ИИ-анализ сна и нагрузок</p>
+    </div>
+    <div class="card"  data-link="https://time.com/7094912/magic-ai-mirror">
+      <h4>Magic AI Mirror</h4>
+      
+      <p>Зеркало с ИИ для техники упражнений</p>
+    </div>
+  </div>
+</section>
+
+  <section id="ai-nutrition">
+  <h2> Питание и здоровье</h2>
+  <div class="grid">
+    <div class="card" data-link="https://www.healthifyme.com">
+      <h4>HealthifyMe (Ria)</h4>
+      
+      <p>AI-нутрициолог</p>
+    </div>
+    <div class="card" data-link="https://www.welling.ai">
+      <h4>Welling.ai</h4>
+      
+      <p>ИИ-коуч по питанию</p>
+    </div>
+    <div class="card" data-link="https://apps.apple.com/us/app/nutrition-ai-calorie-tracker/id6532615944">
+      <h4>Nutrition AI</h4>
+      
+      <p>Подсчёт калорий и рецепты</p>
+    </div>
+    <div class="card" data-link="https://www.theathletesfoodcoach.com/foodcoach-ai">
+      <h4>FoodCoach AI</h4>
+      
+      <p>Чат-бот для питания</p>
+    </div>
+    <div class="card" data-link="https://arxiv.org/abs/2409.20508">
+      <h4>NutriVision</h4>
+      
+      <p>Распознаёт еду по фото</p>
+    </div>
+  </div>
+</section>
+
+  <section id="ai-mental">
+  <h2> Ментальное здоровье</h2>
+  <div class="grid">
+    <div class="card"  data-link="https://www.wysa.io">
+      <h4>Wysa</h4>
+      
+      <p>Чат-бот-психолог</p>
+    </div>
+    <div class="card"  data-link="https://woebothealth.com">
+      <h4>Woebot</h4>
+      
+      <p>ИИ-терапевт</p>
+    </div>
+    <div class="card"  data-link="https://replika.ai">
+      <h4>Replika</h4>
+      
+      <p>Эмоциональный ИИ-компаньон</p>
+    </div>
+    <div class="card"  data-link="https://youper.ai">
+      <h4>Youper</h4>
+      
+      <p>Ассистент по психическому здоровью</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<button id="toTop" title="Наверх">⬆</button>
+
+<script>
+  const menuBtn=document.getElementById('menuBtn');
+  const sidebar=document.getElementById('sidebar');
+  const overlay=document.getElementById('overlay');
+  const searchInput=document.getElementById('searchInput');
+  const clearBtn=document.getElementById('clearBtn');
+  const toTop=document.getElementById('toTop');
+  const sections=[...document.querySelectorAll('main section')];
+  const cards=[...document.querySelectorAll('.card')];
+  const countEl=document.getElementById('resultCount');
+
+  /* Меню */
+  menuBtn.onclick=()=>{sidebar.classList.toggle('active');overlay.classList.toggle('active');};
+  overlay.onclick=()=>{sidebar.classList.remove('active');overlay.classList.remove('active');};
+
+  /* Скролл и кнопка Наверх */
+  window.addEventListener('scroll',()=>{
+    const header=document.querySelector('.header');
+    header.classList.toggle('scrolled',window.scrollY>10);
+    toTop.classList.toggle('show',window.scrollY>300);
+  });
+  toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+  /* Поиск */
+  function normalize(s){return (s||'').toLowerCase();}
+  function filterCards(q){
+    q=normalize(q);
+    cards.forEach(c=>{
+      const text=normalize(c.innerText);
+      c.classList.toggle('hidden',q && !text.includes(q));
+    });
+    sections.forEach(sec=>{
+      const visible=sec.querySelectorAll('.card:not(.hidden)').length>0;
+      sec.classList.toggle('hidden',!visible);
+    });
+    updateCount();
+  }
+  function updateCount(){
+    const visible=document.querySelectorAll('.card:not(.hidden)').length;
+    const total=cards.length;
+    countEl.textContent=`Показано устройств: ${visible} из ${total}`;
+  }
+  searchInput.oninput=e=>{
+    filterCards(e.target.value);
+    const url=new URL(window.location);
+    if(e.target.value) url.searchParams.set('q',e.target.value);
+    else url.searchParams.delete('q');
+    history.replaceState(null,'',url);
+  };
+  clearBtn.onclick=()=>{searchInput.value='';filterCards('');};
+
+  /* Применить q из URL */
+  window.addEventListener('DOMContentLoaded',()=>{
+    const q=new URL(window.location).searchParams.get('q');
+    if(q){searchInput.value=q;filterCards(q);}
+    updateCount();
+  });
+
+  /* Ссылки меню */
+  document.querySelectorAll('#sidebar li[data-target]').forEach(li=>{
+    li.onclick=()=>{
+      document.querySelector(li.dataset.target)?.scrollIntoView({behavior:'smooth'});
+      sidebar.classList.remove('active');overlay.classList.remove('active');
+    };
+  });
+
+  /* Кликабельные карточки (резерв на случай, если ссылка не открылась из <a>) */
+  cards.forEach(c=>{
+    const link=c.dataset.link;
+    if(link){
+      c.addEventListener('click',()=>window.open(link,'_blank'));
+      c.title='Открыть сайт';
+    }else{ c.style.cursor='default'; }
+  });
+</script>
+</body>
+</html>

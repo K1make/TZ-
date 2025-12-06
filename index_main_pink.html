@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HealthAI — Главная</title>
+<style>
+  :root{
+    --ink:#4a2a37;
+    --bg:#fff;
+    --rose:#8a2e57;      /* header */
+    --accent:#f19ac0;    /* borders / details */
+    --hover:#fdeaf2;
+    --sep:#f3d9e6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui, -apple-system, Arial, sans-serif;line-height:1.6}
+  /* Header (как в первом коде, но в розовой теме) */
+  .header{
+    position:sticky;top:0;z-index:10;height:60px;
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--rose);color:#fff;padding:0 14px;transition:box-shadow .3s, background .3s;
+  }
+  .header.scrolled{box-shadow:0 2px 10px rgba(0,0,0,.15);background:rgba(138,46,87,.92);backdrop-filter:blur(4px);}
+  .brand{display:flex;align-items:center;gap:10px}
+  .logo{width:34px;height:34px;border-radius:6px;display:grid;place-items:center;background:#fff;color:#d85a99;font-weight:800}
+  .title{font-weight:800;letter-spacing:.05em}
+  .subtitle{font-size:10px;opacity:.9;letter-spacing:.15em;margin-top:2px}
+  .right{display:flex;gap:8px;align-items:center}
+  .btn{border:2px solid var(--accent);border-radius:8px;background:transparent;color:#fff;padding:6px 10px;cursor:pointer;font-weight:600;transition:.25s}
+  .btn:hover{background:#fff;color:var(--rose)}
+  .wrap{max-width:980px;margin:20px auto;padding:0 16px}
+  h1{font-size:26px;margin:12px 6px 10px}
+  .desc{margin:4px 6px 18px;color:#6b4b58}
+  .list{border-top:1px solid var(--sep);border-radius:10px;overflow:hidden}
+  .row{display:flex;align-items:center;gap:14px;padding:18px 14px;border-bottom:1px solid var(--sep);text-decoration:none;color:inherit;background:#fff;transition:background .2s}
+  .row:hover{background:var(--hover)}
+  .ico{width:36px;height:36px;display:grid;place-items:center;flex:0 0 36px}
+  .ico svg{width:28px;height:28px;stroke:var(--rose);stroke-width:1.6;fill:none}
+  .title2{font-size:20px}
+  .arrow{margin-left:auto}
+  .arrow svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:2}
+  .footer{margin:24px 6px;color:#7e6270;font-size:13px}
+
+  .adopt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:8px 0 14px}
+  .adopt-card{background:#fff;border:1px solid var(--sep);border-radius:12px;padding:14px}
+  .adopt-card .top{font-weight:700;color:#8a2e57;margin-bottom:6px}
+  .adopt-card .big{font-size:28px;font-weight:800;margin:2px 0 8px}
+  .adopt-card .bar{height:8px;background:#f6dbe8;border-radius:999px;overflow:hidden}
+  .adopt-card .bar span{display:block;height:100%;background:#f19ac0}
+  .adopt-card .note{font-size:12px;color:#7e6270;margin-top:8px}
+
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="brand">
+    <div class="logo">AI</div>
+    <div>
+      <div class="title">HealthAI</div>
+      <div class="subtitle">FDA & Wellness</div>
+    </div>
+  </div>
+  <div class="right">
+    <button class="btn" onclick="window.open('fda_ai_devices_with_links_pink.html','_blank')">Все устройства</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>HealthAI</h1>
+  <p class="desc">
+    HealthAI — это удобный каталог ИИ‑инструментов для здоровья: диагностические системы,
+    кардиологические и офтальмологические решения, фитнес‑помощники и сервисы для питания и
+    ментального благополучия. Нажмите на категорию ниже — откроется <b>список в новой вкладке</b>,
+    уже отфильтрованный под выбранную тему.
+  </p>
+
+  
+  <section class="adopt">
+    <h2 style="font-size:22px;margin:20px 6px 10px">Внедрение ИИ в медицине</h2>
+    <p class="desc">Краткие факты об использовании ИИ сегодня.</p>
+    <div class="adopt-grid">
+      <div class="adopt-card">
+        <div class="top">Рост внедрения за 5 лет</div>
+        <div class="big">×3.2</div>
+        <div class="bar"><span style="width:86%"></span></div>
+        <div class="note">По клиникам, которые сообщили о пилотах и продуктивном использовании.</div>
+      </div>
+      <div class="adopt-card">
+        <div class="top">Радиология</div>
+        <div class="big">~ 45%</div>
+        <div class="bar"><span style="width:45%"></span></div>
+        <div class="note">Доля отделений, где ИИ применяют для анализа изображений.</div>
+      </div>
+      <div class="adopt-card">
+        <div class="top">Кардиология</div>
+        <div class="big">~ 28%</div>
+        <div class="bar"><span style="width:28%"></span></div>
+        <div class="note">Использование в ЭКГ‑анализе и триаже пациентов.</div>
+      </div>
+      <div class="adopt-card">
+        <div class="top">Экономический эффект</div>
+        <div class="big">5–15%</div>
+        <div class="bar"><span style="width:38%"></span></div>
+        <div class="note">Оценка сокращения затрат на рутину/повторную работу.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="list" id="cats">
+    <a class="row" target="_blank" href="fda_ai_devices_with_links_pink.html?cat=ai-general">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg></span>
+      <span class="title2">Медицинские</span>
+      <span class="arrow"><svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></svg></span>
+    </a>
+
+    <a class="row" target="_blank" href="fda_ai_devices_with_links_pink.html?cat=ai-cardio">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12c2-6 7-6 9 0s7 6 9 0"/></svg></span>
+      <span class="title2">Кардиология</span>
+      <span class="arrow"><svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></svg></span>
+    </a>
+
+    <a class="row" target="_blank" href="fda_ai_devices_with_links_pink.html?cat=ai-ophth">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+      <span class="title2">Офтальмология</span>
+      <span class="arrow"><svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></svg></span>
+    </a>
+
+    <a class="row" target="_blank" href="fda_ai_devices_with_links_pink.html?cat=ai-fitness">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M2 10h4v4H2zM18 10h4v4h-4zM7 11h10v2H7z"/></svg></span>
+      <span class="title2">Фитнес</span>
+      <span class="arrow"><svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></svg></span>
+    </a>
+
+    <a class="row" target="_blank" href="fda_ai_devices_with_links_pink.html?cat=ai-nutrition">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 4s1-.9 2-1 2 .2 3 1c1 1 2 3 2 5 0 5-4 9-7 9S5 14 5 9c0-2 1-4 2-5 1-1 2-1.2 3-1s2 1 2 1Z"/></svg></span>
+      <span class="title2">Питание</span>
+      <span class="arrow"><svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></svg></span>
+    </a>
+
+    <a class="row" target="_blank" href="fda_ai_devices_with_links_pink.html?cat=ai-mental">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M8 5a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3 3 3 0 0 0 3-3V8a3 3 0 0 0-3-3Zm8 0a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3 3 3 0 0 0 3-3V8a3 3 0 0 0-3-3Z"/></svg></span>
+      <span class="title2">Ментальное здоровье</span>
+      <span class="arrow"><svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></svg></span>
+    </a>
+  </div>
+
+  <p class="footer">Подсказка: в адресной строке можно менять параметр <code>?q=...</code>, чтобы искать по ключевому слову.</p>
+</main>
+
+<script>
+  // Тень для хедера при скролле (как в первом коде)
+  const header=document.querySelector('.header');
+  window.addEventListener('scroll',()=>{
+    if(window.scrollY>2){header.classList.add('scrolled')} else {header.classList.remove('scrolled')}
+  });
+</script>
+</body>
+</html>
